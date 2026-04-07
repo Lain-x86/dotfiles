@@ -1,0 +1,34 @@
+--- dwl.c
++++ dwl.c
+@@ -1,7 +1,6 @@
+ /*
+  * See LICENSE file for copyright and license details.
+  */
+-#include <dbus/dbus.h>
+ #include <getopt.h>
+ #include <libinput.h>
+ #include <linux/input-event-codes.h>
+@@ -90,7 +86,7 @@ enum { SchemeNorm, SchemeSel, SchemeUrg }; /* color schemes */
+ enum { CurNormal, CurPressed, CurMove, CurResize }; /* cursor */
+ enum { XDGShell, LayerShell, X11 }; /* client types */
+ enum { LyrBg, LyrBottom, LyrTile, LyrFloat, LyrTop, LyrFS, LyrOverlay, LyrBlock, NUM_LAYERS }; /* scene layers */
+-enum { ClkTagBar, ClkLtSymbol, ClkStatus, ClkTitle, ClkClient, ClkRoot, ClkTray }; /* clicks */
++enum { ClkTagBar, ClkLtSymbol, ClkStatus, ClkTitle, ClkClient, ClkRoot }; /* clicks */
+ #ifdef XWAYLAND
+ enum { NetWMWindowTypeDialog, NetWMWindowTypeSplash, NetWMWindowTypeToolbar,
+ 	NetWMWindowTypeUtility, NetLast }; /* EWMH atoms */
+@@ -841,14 +813,6 @@ cleanup(void)
+ 
+ 	destroykeyboardgroup(&kb_group->destroy, NULL);
+ 
+-	if (watcher.running)
+-		watcher_stop(&watcher);
+-
+-	if (showbar && showsystray) {
+-		stopbus(bus_conn, bus_source);
+-		dbus_connection_unref(bus_conn);
+-	}
+-
+ 	/* If it's not destroyed manually it will cause a use-after-free of wlr_seat.
+ 	 * Destroy it until it's fixed in the wlroots side */
+ 	wlr_backend_destroy(backend);
