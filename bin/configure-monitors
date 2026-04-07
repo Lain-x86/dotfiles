@@ -1,0 +1,3 @@
+#!/bin/bash
+wlr-randr --output DP-1 --mode 2560x1440@164.835007
+wlr-randr --output HDMI-A-1 --mode 1920x1080@119.998001 --transform 270

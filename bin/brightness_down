@@ -1,0 +1,32 @@
+#!/bin/bash
+# brightness-down.sh — decrease external monitor brightness via ddcutil-service
+# Requires: ddcutil-service (AUR), i2c-dev module loaded
+# Usage: brightness-down.sh [display_number] [step]
+#   display_number: 1-based display index (default: 1)
+#   step: amount to decrease by (default: 5)
+
+DISPLAY_NUM="${1:-1}"
+STEP="${2:-5}"
+
+S='com.ddcutil.DdcutilService'
+O='/com/ddcutil/DdcutilObject'
+I='com.ddcutil.DdcutilInterface'
+
+# Get current brightness (returns: "u u u s" — current, max, flags, errmsg)
+RAW=$(busctl --user call $S $O $I GetVcp isyu "$DISPLAY_NUM" "" 0x10 0 2>/dev/null)
+
+if [[ -z "$RAW" ]]; then
+    echo "Error: could not contact ddcutil-service. Is it installed and the i2c-dev module loaded?" >&2
+    exit 1
+fi
+
+CURRENT=$(echo "$RAW" | awk '{print $2}')
+MAX=$(echo "$RAW" | awk '{print $3}')
+
+NEW=$(( CURRENT - STEP ))
+if (( NEW < 0 )); then NEW=0; fi
+
+busctl --user call $S $O $I SetVcp isyqu "$DISPLAY_NUM" "" 16 "$NEW" 0 > /dev/null
+echo "Brightness: $CURRENT → $NEW / $MAX"
+
+# thanks claude

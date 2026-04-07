@@ -1,0 +1,2 @@
+#!/bin/bash
+chromium --app=file://$HOME/.local/share/osuconfig/overlay.html & disown

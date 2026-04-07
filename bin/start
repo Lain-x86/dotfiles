@@ -1,0 +1,4 @@
+#!/bin/bash
+export XKB_DEFAULT_LAYOUT=fr
+wlr-randr --output DP-1 --mode 2560x1440@164.835007
+slstatus -s | dwl 
